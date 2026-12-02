@@ -1,5 +1,6 @@
 import numpy as np 
 import math 
+#(x,y,1) сдвиг 
 def translation(tx,ty): 
     return np.array([
         [1.0, 0.0, tx],

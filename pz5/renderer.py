@@ -39,26 +39,26 @@ class Renderer:
         panel_h = 500
         pygame.draw.rect(self.screen, (240, 240, 240), (panel_x, panel_y, panel_w, panel_h))
         pygame.draw.rect(self.screen, (100, 100, 100), (panel_x, panel_y, panel_w, panel_h), 2)
-        title = FONT_BIG.render("Affine Studio", True, (0, 0, 0))
+        title = FONT_BIG.render("Affine", True, (0, 0, 0))
         self.screen.blit(title, (panel_x + 10, panel_y + 10))
         y = panel_y + 60
         lines = [
-            f"Position: ({shape.tx:.1f}, {shape.ty:.1f})",
-            f"Rotation: {shape.angle:.1f}°",
-            f"Scale: ({shape.sx:.2f}, {shape.sy:.2f})",
-            f"Shear: ({shape.kx:.2f}, {shape.ky:.2f})",
-            f"Reflect X: {'ON' if shape.reflect_x else 'OFF'}",
-            f"Reflect Y: {'ON' if shape.reflect_y else 'OFF'}",
+            f"позиция: ({shape.tx:.1f}, {shape.ty:.1f})",
+            f"поворот: {shape.angle:.1f}°",
+            f"масштаб: ({shape.sx:.2f}, {shape.sy:.2f})",
+            f"сдвиг: ({shape.kx:.2f}, {shape.ky:.2f})",
+            f"отражение X: {'включено' if shape.reflect_x else 'выключено'}",
+            f"отражение Y: {'включено' if shape.reflect_y else 'выключено'}",
             f"Pivot: ({shape.pivot[0]:.1f}, {shape.pivot[1]:.1f})",
-            f"Mode: {shape.composition_mode}",
-            f"Selected: {'YES' if shape.selected else 'NO'}",
+            f"режим: {shape.composition_mode}",
+            f"выделен: {'да' if shape.selected else 'нет'}",
         ]
         for line in lines:
             text = FONT_SMALL.render(line, True, (0, 0, 0))
             self.screen.blit(text, (panel_x + 10, y))
             y += 22
         y += 10
-        matrix_title = FONT_MEDIUM.render("Matrix 3x3:", True, (0, 0, 0))
+        matrix_title = FONT_MEDIUM.render("матрица 3x3:", True, (0, 0, 0))
         self.screen.blit(matrix_title, (panel_x + 10, y))
         y += 25
         for row in range(3):
@@ -68,9 +68,9 @@ class Renderer:
             y += 20
     def draw_controls(self):
         controls = [
-            "Arrows: Move | Q/E: Rotate | Z/X: Scale X | A/D: Scale Y",
-            "J/L: Shear X | U/O: Shear Y | H: Reflect X | V: Reflect Y",
-            "P+LMB: Set Pivot | LMB: Select | M: Mode | R: Reset | Esc: Exit"
+            "стрелки: движение | Q/E: поворот | Z/X: масштаб X | A/D: масштаб Y",
+            "J/L: сдвиг X | U/O: сдвиг Y | H: отражение X | V: отражение Y",
+            "P+LMB: установить Pivot | LMB: выбрать| M: режим | R: сбросить | Esc: выйти"
         ]
         y = HEIGHT - 50
         for i, text in enumerate(controls):
